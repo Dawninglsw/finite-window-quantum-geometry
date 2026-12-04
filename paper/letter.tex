@@ -1,0 +1,85 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{tr}}
+\title{Field of view and detection loss in measurements of the integrated quantum metric}
+\author{}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much of a two-dimensional band insulator must a particle microscope see to determine the signed mixed component $A_{xy}$ of its integrated quantum metric? We construct two dispersive, finite-range Hamiltonians with different mixed metric components and identical distributions of complete cell-count images on every square of side at most $2R-1$, where $R$ is the hopping range in the square-lattice norm. One more row and column admit a distinguishing three-cell vacancy event. For a range-two pair, testing at this first resolving window requires order $p^{-4}$ images at low efficiency $p$. Conversely, at fixed range and uniform spectral bounds a sufficiently large finite square determines the component stably. For $N$ independent images of side $L$ sufficiently large for stable recovery, with known independent particle detection probability $p$, the minimax mean absolute error has order $\min\{1,(pL\sqrt N)^{-1}\}$. The matching loss dependence follows from a physical family of Slater states whose one-orbital statistics can be made parameter independent. These results separate the spatial information missing from every repetition of a small image from the counting noise in a sufficiently large one.
+\end{abstract}
+
+\paragraph{What does a particle image determine?}
+Onishi and Fu relate the full quantum-weight tensor to the small-wave-vector structure factor and, for filled bands, to the integrated quantum metric \cite{onishi}. Tam, Herzog-Arbeitman and Yu extract diagonal metric components from small-angle corner charge fluctuations and test the scheme numerically on finite, open-boundary insulators \cite{tam}. Here a microscope records a fixed axis-aligned square of an infinite crystal. The associated real-space second moment extends over the whole crystal. An array of $L\times L$ cells records only local occupations, but the complete joint count distribution also carries higher correlations. Can two insulators with the same hopping range give exactly the same images and still have different metrics? If the answer changes as the window grows, how many independent preparations, or how many cell exposures summed over those preparations, are needed once the metric becomes identifiable?
+
+We consider an infinite square lattice of unit cell area with two co-located spinless orbitals per cell. A translation-invariant, number-conserving single-particle Hamiltonian has hopping vectors of maximum norm $\|r\|_\infty\le R$, $R\ge1$ integer. At every crystal momentum, one eigenvalue lies in $[-J,-g]$ and the other in $[g,J]$, with fixed $0<g\le J$. The Slater state fills the lower band at zero temperature. Each independently prepared image records the number $Y_x\in\{0,1,2\}$ of detected particles per cell in $W_L=\{0,\ldots,L-1\}^2$. Detection independently retains each particle with known probability $0<p\le1$. Orbital labels are erased, the cell axes are calibrated, and both double and single occupancies are resolved.
+
+Write $P(k)$ for the occupied-band projector, $P(r)$ for its Fourier coefficients, and $C(r)$ for the covariance of the true cell counts. With normalized Brillouin-zone average and $S(q)=\sum_r C(r)e^{-iq\cdot r}$, our normalization is
+\begin{equation}
+ A_{xy}=\tfrac12\langle\Tr[(\partial_xP)(\partial_yP)]\rangle_k
+       =\tfrac12\partial_{q_x}\partial_{q_y}S(0)
+       =-\tfrac12\sum_r r_xr_y C(r).
+ \label{metric}
+\end{equation}
+Indeed $C(r)=-\|P(r)\|_{\rm F}^2$ for $r\ne0$ by Wick contraction. We use the co-located orbital embedding throughout \cite{tam}. We ask about the signed component in Eq.~\eqref{metric}, with the same axes and embeddings for all candidate samples.
+
+\paragraph{A pair of crystals that hide the metric.}
+For $0<g<J$, set $s=(J-g)/(J+g)$ and $a=(J+g)/2$. Choose $u=(R,R)$, $v=(-R,R-1)$, and let the two chiral Bloch Hamiltonians have zero diagonal and upper off-diagonal entries
+\begin{equation}
+ h_\pm(k)=a\big(e^{ik\cdot u}+s e^{\pm ik\cdot v}\big).
+ \label{models}
+\end{equation}
+Their positive energies span $[g,J]$. They differ in the mixed metric by
+\begin{equation}
+ \Delta A_{xy}=\frac{R s^2}{4(1-s^2)}.
+ \label{delta}
+\end{equation}
+Yet their \emph{entire cell-count laws} agree for $L\le2R-1$, even at $p=1$. For an arbitrary number of independent repetitions, the larger of the two expected absolute errors of any estimator is at least $\Delta A_{xy}/2$.
+
+The ambiguity is visible in the real-space projection. Its off-diagonal symbol is $-e^{ik\cdot u}F(k\cdot(\pm v-u))/2$, with $F(t)=(1+s e^{it})/|1+s e^{it}|$. In the stated windows only bonds $\pm u,\pm v$ can occur. Their end cells form disjoint pairs. Reversing each $v$ bond swaps the orbital used at its two ends. Swapping the two orbitals in each of these cells carries one restricted projector to the other while preserving every cell-count observable. Independent losses preserve the equality of laws. Within this window the two laws have equal intercell covariances. Equation~\eqref{metric} therefore places the entire geometric difference in the signed second moment of the squared projector-block norms at invisible displacements.
+
+At $L=2R$ the cells $0,u,-v$ fit after a translation. At the central cell the two visible bonds now either use opposite orbitals or share one orbital. The three-cell count law can detect that distinction through a fourth-order occupation product, thereby identifying which bulk geometry occurs for this known pair. With $\alpha,\beta$ half the zeroth and first Fourier coefficients of $F$, respectively, the two probabilities of seeing all three cells empty differ by
+\begin{equation}
+ (1-p/2)^2 p^4\alpha^2\beta^2>0 .
+ \label{witness}
+\end{equation}
+This is the exact first distinguishing square for this pair at every $p>0$. For $R=2,\ s=0.4$, Eq.~\eqref{delta} gives $0.0952381$. Computing the two probability laws for all $3^9=19683$ possible $3\times3$ images gives total variation $8.1\times10^{-17}$ in floating point. The equality at this window size follows algebraically. For the same geometry with $s=1/3$, the first resolving $4\times4$ square has four informative three-cell paths. The one-frame total variation of one path is $2\alpha^2\beta^2p^4(2-p)^2$. A fourth-order count product on one path gives a matching test: at fixed error below one half the required number of complete images is of order $p^{-4}$ as $p\downarrow0$ (Supplement, Sec.~S2). A different pair, using a dispersive chain and a flat dimer insulator, matches \emph{all intercell covariances} even at $L=3R$ (Supplement, Sec.~S2). Its same-cell fluctuations can differ, so the larger necessary size applies to that restricted readout.
+
+\paragraph{Stable recovery on a sufficiently large window.}
+Let $K=K(R,g,J)$ denote the full Hamiltonian class above. There exist a finite $L_*$ and a constant $D_K$ such that for any two members
+\begin{equation}
+ |A_{xy}(H)-A_{xy}(H')|
+ \le D_K\max_{0<\|r\|_\infty<L_*}|C_H(r)-C_{H'}(r)|.
+ \label{stability}
+\end{equation}
+The quantities on the right are measurable in one fixed square in the population limit. Exponential decay alone controls the tail of Eq.~\eqref{metric}. Exact finite identification also uses the finite number of hopping parameters: the correlations and their weighted sum are analytic in a common neighborhood of each gapped Hamiltonian. The locally generated ideal of correlation differences has finitely many generators. Passing to finite Taylor jets places the metric difference in the same ideal. Compactness gives Eq.~\eqref{stability} (Supplement, Sec.~S3). Finite determination via polynomial moments has a precedent in Belkin and Sinha \cite{belkin}. The local analytic argument here concerns a scalar function of a lattice state measured through cell densities.
+
+At $g=J$ the projector equals $(I-H/J)/2$. Then the smallest sufficient square for the full class has side exactly $R+1$. At $g<J$ our full-image result gives a necessary side $2R$, while the sufficient side in Eq.~\eqref{stability} is nonconstructive. An explicit example of recovery from a dispersive subfamily, and an error bound usable without $L_*$, are given in the Supplement.
+
+\paragraph{The information cost of missed particles.}
+For $N\ge1$ independent preparations let $\mathcal R=\inf_{\widehat A}\sup_{H\in K}\E_H|\widehat A-A_{xy}(H)|$, the infimum extending over all estimators based on the images. For every $L\ge2L_*$ there are constants independent of $p,L,N$ such that
+\begin{equation}
+ c\min\{1,(pL\sqrt N)^{-1}\}
+ \le \mathcal R \le C_K\min\{1,(pL\sqrt N)^{-1}\}.
+ \label{risk}
+\end{equation}
+For an intercell pair the unbiased product uses $Y_xY_{x+r}/p^2$, because both particles must be detected \cite{lounici}. Its variance is at most $4/p^2$. Along a given displacement the pairs form paths, hence split into two matchings. Disjoint edges in a matching have nonpositively correlated count products by negative association \cite{lyons}. The error in a fixed intercell covariance therefore scales at most as $1/(pL\sqrt N)$. Applying the stability estimate yields the upper bound.
+
+For the lower bound occupy one state per disjoint diagonal dimer, with probabilities $u$ and $1-u$ on its ends. Then $A_{xy}=u(1-u)$. A common rotation of the two orbitals in each cell leaves the measured counts invariant and makes each separate orbital a fair bit. Imagine supplying the observer with a random mask of sampled orbitals and their individual outcomes. Isolated sampled orbitals carry no information about $u$. Only $O(NL^2p^2)$ sampled orbitals on average meet another sampled orbital to which their projection kernel can connect. Bounding the distinguishability of the underlying dimer states on these clusters yields the lower bound for the enhanced measurement and consequently for the images. The Supplement gives finite constants and treats the saturated low-information regime.
+
+At any fixed field of view, independent repetitions reduce the sampling error of observable local probabilities. If two samples give the same window law, their metric ambiguity persists even when those probabilities are known exactly. For $L\ge2L_*$ in the nonsaturated regime of Eq.~\eqref{risk}, halving $p$ requires four times the total cell exposures $NL^2$ to maintain the same error scale. The expected number of detected particles across the frames is $pNL^2$. This conclusion concerns cell-resolved counts and a fixed finite-range, uniformly gapped model class. Continuum results for estimating structure-factor values in broader classes of point processes \cite{mastrilli} address a different target and observation model.
+
+\begin{thebibliography}{9}
+\bibitem{tam} P. M. Tam, J. Herzog-Arbeitman, and J. Yu, \href{https://doi.org/10.1103/PhysRevLett.133.246603}{Phys. Rev. Lett. \textbf{133}, 246603 (2024)}, \href{https://arxiv.org/html/2406.17023v4}{arXiv:2406.17023v4}, Eqs. (12), (16), Fig. 2 and Supplemental Eq. (I.5).
+\bibitem{onishi} Y. Onishi and L. Fu, \href{https://doi.org/10.1103/PhysRevResearch.7.023158}{Phys. Rev. Research \textbf{7}, 023158 (2025)}, Eqs. (4)--(6), (13).
+\bibitem{belkin} M. Belkin and K. Sinha, \href{https://arxiv.org/abs/1004.4864}{Polynomial Learning of Distribution Families}, Theorem 2.3 (2010).
+\bibitem{lounici} K. Lounici, \href{https://arxiv.org/abs/1201.2577}{High-dimensional covariance matrix estimation with missing observations}, Eqs. (1.3)--(1.4).
+\bibitem{lyons} R. Lyons, \href{https://doi.org/10.1007/s10240-003-0016-0}{Determinantal probability measures}, Publ. Math. IHES \textbf{98}, 167 (2003), Theorem 8.1.
+\bibitem{mastrilli} G. Mastrilli, \href{https://arxiv.org/abs/2511.14551}{Minimax estimation of the structure factor of spatial point processes}, Theorem 4.1 (2025).
+\end{thebibliography}
+\end{document}

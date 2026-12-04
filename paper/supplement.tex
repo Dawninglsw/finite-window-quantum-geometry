@@ -1,0 +1,143 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{tr}}
+\title{Supplemental Material for Field of view and detection loss in measurements of the integrated quantum metric}
+\author{}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+
+\section{Observation and normalization}
+The class $K(R,g,J)$ consists of $2\times2$ Hermitian Laurent polynomial Bloch matrices $H(k)=\sum_{\|r\|_\infty\le R}H_r e^{ik\cdot r}$ with $H_{-r}=H_r^\dagger$. Here $0<g\le J$ and $\lambda_-(k)\in[-J,-g]$, $\lambda_+(k)\in[g,J]$ for all $k\in[-\pi,\pi]^2$. All momenta are in radians per cell. For the rank-one negative-band projector write $P(r)=\int P(k)e^{-ik\cdot r}\,d^2k/(2\pi)^2$. Wick's rule gives $\E n_x=1$ and $C(r)=\operatorname{Cov}(n_0,n_r)=-\Tr[P(r)P(-r)]$ at $r\ne0$ for the total true occupancy $n_x$. Parseval gives
+\begin{equation}
+ A_{xy}=\frac12\int\Tr[\partial_xP(k)\partial_yP(k)]\frac{d^2k}{(2\pi)^2}
+ =-\frac12\sum_{r\ne0}r_xr_y C(r).
+\end{equation}
+Analytic decay proved in Sec.~S3 justifies termwise derivatives of $S(q)=\sum_r C(r)e^{-iq\cdot r}$, giving $2A_{xy}=\partial_{q_x}\partial_{q_y}S(0)$. All results concern the two orbitals embedded at one common cell position, consistent with the origin-embedding convention of Tam et al. \cite{tam}. Onishi and Fu give the projected-band structure factor and $K_{ij}=2\pi A_{ij}$ in Eqs. (4)--(6) and (13) of their published paper \cite{onishi}. Their author version, Appendix D, Eq. (63), writes the real-space contraction underlying the intercell covariance in this convention \cite{onishi}. Absolute errors for $K_{xy}$ therefore gain the same factor.
+
+Particle retention with probability $p$ gives the orbital count process kernel $pK_W$, with $K_W$ the compression of $P$ to the window. Indeed each inclusion probability on an orbital set $B$ becomes $p^{|B|}\det K_W[B]$. For cell totals the generating function is
+\begin{equation}
+ \E\prod_{x\in W_L}z_x^{Y_x}=\det[I+(Z-I)pK_W],\qquad
+ Z=\bigoplus_{x\in W_L}z_x I_2 .
+\end{equation}
+This follows by expansion in principal minors \cite{sosh}. The kernel has spectrum in $[0,1]$. Cell-wise unitary transformations commute with $Z$. For population statements we may use $p=1$, since the thinning substitution $z_x\mapsto1-p+pz_x$ in this polynomial is invertible for any known $p>0$.
+
+\section{Visibility of dispersive and flat bands}
+For any $1\le b\le R$ put $u=(R,R)$, $v=(-R,R-b)$, $v'=\pm v$, $q=v'-u$, $s=(J-g)/(J+g)$, and $a=(J+g)/2$. Assume $g<J$. The chiral model with upper off-diagonal hopping $a(e^{ik\cdot u}+s e^{ik\cdot v'})$ has positive energy from $g$ to $J$ since $q$ is a nonzero lattice vector. The negative-band projector has diagonal $1/2$ and upper off-diagonal symbol $-w(k)/2$ with
+\begin{equation}
+ w(k)=e^{ik\cdot u}F(k\cdot q),\qquad F(t)=\frac{1+s e^{it}}{|1+s e^{it}|}.
+\end{equation}
+Writing $F(t)=\sum_j F_je^{ijt}$, the coefficients are real since $F(-t)=\overline{F(t)}$. The symbol has support on $u+jq$. For $v'=v$ the horizontal coordinate at $j\notin\{0,1\}$ has absolute value at least $3R$. For $v'=-v$ the vertical coordinate at those $j$ has absolute value at least $3R-2b\ge2R-b$. Both models have on-site block $I_2/2$. At $L\le2R-b$ the only possible intercell links are displacements $\pm u$ and $\pm v$, with coefficients $-F_0/2,-F_1/2$. A chain of two such links sharing a cell would put a pair of cells at distance $\|2u\|_\infty,\|2v\|_\infty,\|u-v\|_\infty$ or $\|u+v\|_\infty$, all at least $2R-b$. The links thus form a matching. An orbital exchange at both ends of each $v$ link maps the first window kernel to the second. The count law is identical by Sec.~S1.
+
+For a chiral spinor $(-e^{i\phi},1)/\sqrt2$, $A_{xy}=\langle(\partial_x\phi)(\partial_y\phi)\rangle_k/4$. Here $\nabla\phi=u+q f(k\cdot q)$ with $f(t)=\operatorname{Re}(se^{it}/(1+se^{it}))$. Its absolutely convergent cosine series has mean zero and mean square $s^2/[2(1-s^2)]$. Inserting $q=(-2R,-b)$ and $q=(0,-2R+b)$ gives
+\begin{equation}
+ A_{xy}(H_+)-A_{xy}(H_-)=\frac{Rb\,s^2}{4(1-s^2)}.
+\end{equation}
+Under the common image law, the triangle inequality bounds the sum of the two risks below by this difference. At $R\le L<2R$ one may set $b=2R-L$ to retain an explicit lower bound in $L$.
+
+At $L=2R-b+1$, a translate of $0,u,-v$ fits. The two exterior cells have separation $u+v=(0,2R-b)$ with zero projection block, since every intercell block in either model has nonzero horizontal coordinate. The center uses distinct orbitals for the bonds to $u$ and $-v$ in the plus model and the same orbital in the minus model. Put $t=1-p/2$, $A=p F_0/2$, $B=p F_1/2$. The three-cell observed void probabilities reduce to
+\begin{equation}
+ t^2(t^2-A^2)(t^2-B^2),\qquad t^4(t^2-A^2-B^2).
+\end{equation}
+They are determinants of the six-orbital marginal on these three selected cells in the disjoint-edge and shared-endpoint graphs. At the boundary $b=R$ the enlarged square also admits the $j=2$ harmonic $(R,-R)$ of the minus model. None of the three pair displacements $\pm u,\pm v,\pm(u+v)$ equals this vector, so it does not enter either marginal determinant. Their difference $t^2A^2B^2$ is strictly positive. Indeed $\operatorname{Re}F>0$, and $F_1=\frac{d}{ds}\langle|1+se^{it}|\rangle_t>0$ since the mean modulus is even and strictly convex with second derivative $\langle\sin^2t/|1+se^{it}|^3\rangle_t$. This proves the claimed exact threshold for the pair. It gives a lower bound on the uniform threshold over $K$.
+
+\subsection*{First resolvable window at low detection efficiency}
+
+Fix the pair with $u=(2,2)$, $v=(-2,1)$, $s=1/3$ and upper-right hoppings proportional to $e^{ik\cdot u}+s e^{\pm ik\cdot v}$. For its first distinguishing square, $L=4$, let $N_\eta(p)$ denote the least number of independent complete cell-count photographs needed to test the two known models with equal-prior mean error at most a fixed $0<\eta<1/2$. Then
+\[
+ N_\eta(p)=\Theta_\eta(p^{-4})\qquad (p\downarrow0).
+\]
+The same order holds when each of the two errors must be at most $\eta$.
+
+To see this directly, write $F(t)=(1+s e^{it})/|1+s e^{it}|$ and $\alpha=F_0/2,\ \beta=F_1/2$ for its real Fourier coefficients divided by two. Both are positive: $\mathrm{Re}\,F>0$, and $F_1$ is the derivative at $s>0$ of the strictly convex even average $\langle |1+s e^{it}|\rangle_t$. The allowed Fourier displacements for the two upper-right entries are $(2-4j,2-j)$ and $(2,2-3j)$, $j\in\mathbb Z$. Only $j=0,1$ fit in a four-cell square in each direction. Thus the restricted kernel has diagonal $1/2$ and its cell graph has just the $u$- and $v$-bonds. Divide the columns into pairs $(0,2)$ and $(1,3)$. In each pair the row $j$ on the left can join rows $j+2$ and $j-1$ on the right. Within rows $0,1,2,3$ these bonds form two three-cell paths and one isolated bond. The window law factors over all six connected components by the determinantal generating function. An isolated bond has the same cell-count law under either model.
+
+Label the three cells of a path by $0,1,2$, with cell 0 in the middle and cell 1 on the $u$-bond. The two bonds use different central orbitals for the plus model and the same central orbital for the minus model. For indeterminates $z_i$ let $w_i=p(z_i-1)$ and $a_i=1+w_i/2$. The difference of the two probability generating polynomials, in plus-minus order, is exactly
+\[
+ G_+(z)-G_-(z)=\alpha^2\beta^2 w_0^2w_1w_2 a_1a_2 .
+\]
+Indeed, each outer cell has one isolated orbital with diagonal factor $a_i$. In the remaining four-orbital determinant, the identity and single-bond transposition contributions agree. The product of the two disjoint transpositions occurs only in the plus model. This proof also applies to a path centered on a right column. For labelled finite real-symmetric determinantal kernels, graph cycles and principal moments control kernel learning up to sign conjugation \cite{urschel}. Here the orbital graph on the path is a forest. Erasing the orbital labels combines principal minors, and the fourth-order signal comes from the disjoint pair of transpositions. Half the sum of the absolute values of the coefficients is the total variation distance of the path laws. The coefficient sums in absolute value of $(z-1)^2$ and $(z-1)[1+p(z-1)/2]$ are $4$ and $2-p$, respectively. Thus the single-path distance is
+\[
+ d_p=2\alpha^2\beta^2p^4(2-p)^2 .
+\]
+Projection onto one path and the product total variation bound put the complete one-frame distance in $[d_p,4d_p]$. With $N$ independent frames, equal-prior mean error at most $\eta$ requires total variation at least $1-2\eta$, hence $N\ge(1-2\eta)/(4d_p)$.
+
+For the upper bound, on one specified path let $Y_i$ be the observed count and set $B=\binom{Y_0}{2}Y_1Y_2$. Its expectations differ by exactly $\alpha^2\beta^2 p^4$, the coefficient of $(z_0-1)^2(z_1-1)(z_2-1)$ in the displayed generating-polynomial difference. Conditional thinning gives $\mathbb E B\le4p^4$ and $0\le B\le4$ gives $\mathrm{Var}(B)\le16p^4$. Thresholding the average over frames halfway between the two known expectations gives each error at most $64/(N\alpha^4\beta^4p^4)$ by Chebyshev's inequality. The exponent here concerns a fixed, first distinguishing window and a fixed model pair. A sufficiently large window can expose additional two-cell correlations, as in the large-window minimax result.
+
+\paragraph{Intercell covariances alone.}
+Use $d=(R,R)$ and the dispersive symbol $h=a(e^{ik\cdot d}+s e^{-ik\cdot d})$. The phase $w=h/|h|$ has only odd harmonics of $\theta=k\cdot d$, so $\pm d$ are the only possible intercell correlations visible up to $L=3R$. Set $v_0=-C(d)=(|w_1|^2+|w_{-1}|^2)/4\le1/4$ by Parseval. In fact $w_1=F_0>0$ by the representation above. Compare with disjoint one-particle dimers $\sqrt z\,|x,1\rangle+\sqrt{1-z}\,|x+d,2\rangle$ of bias $z(1-z)=v_0$, occupied projection $P_d$ and $H_d=g(I-2P_d)$. The only nonzero intercell covariances of this dimer insulator occur at $\pm d$ with value $-v_0$. Its metric is $R^2v_0$. The dispersive model has metric $R^2(1+s^2)/[4(1-s^2)]$ by the phase calculation above. Their difference is at least $R^2s^2/[2(1-s^2)]>0$. Thus intercell covariances require side at least $3R+1$ for the full class. Same-cell variance is outside this restricted data set.
+
+At $g=J$, $H^2=J^2I$ and $P=(I-H/J)/2$, with Fourier support bounded by $R$. Side $R+1$ contains every necessary covariance. Symmetric dimers of displacement $(R,\pm R)$ have identical window kernels $I/2$ at $L\le R$ and metrics $\pm R^2/4$. This proves sharpness for both population observations at this endpoint.
+
+\section{Finite local identification of the scalar metric}
+Fix $R,g,J$. The Hamiltonian coefficients parameterized by their independent real coordinates $\theta$ form a closed bounded set $K$ since each Fourier coefficient has norm at most $J$. Work near an arbitrary point $(\theta,\phi)$ of the compact set $K\times K$. A fixed contour around $[-J,-g]$ avoiding $[g,J]$ defines the projector by a Riesz integral. Complexify the independent real parameters linearly in $H$ and extend $k$ to a narrow complex strip. The real torus is compact, the real-parameter resolvent is uniformly bounded on the contour, and the Neumann series keeps the contour resolvent bounded on one neighborhood times a common strip. Shifting both Fourier integration lines in the signed imaginary directions yields a bound $\|P_\theta(r)\|\le M e^{-\eta\|r\|_1}$ there. The holomorphic continuation of $C_\theta(r)$ is $-\Tr[P_\theta(r)P_\theta(-r)]$. Consequently the weighted series for the metric difference converges locally uniformly on a common complex neighborhood, including convergence of every finite derivative on smaller neighborhoods.
+
+Let $\mathcal O$ be the local ring of complex analytic germs at this parameter pair and $\mathfrak m$ its maximal ideal. It is Noetherian by Weierstrass division \cite{germs}. The ideal $I$ generated by all $D_r=C_\theta(r)-C_\phi(r)$ for $r\ne0$ therefore has a finite subset of these differences as generators. For every $n$, the image of $I$ in the finite-dimensional jet space $\mathcal O/\mathfrak m^n$ is a closed vector subspace. Every partial sum of $-\tfrac12\sum r_xr_yD_r$ lies in $I$. Its jets converge to those of $G=A_{xy}(\theta)-A_{xy}(\phi)$, so $G\in I+\mathfrak m^n$ for every $n$. Applied to the finite module $\mathcal O/I$, Krull's intersection theorem \cite{krull} now gives $G\in I$. Thus on a neighborhood of this pair there is a single analytic identity $G=\sum_{r\in B}a_rD_r$ for finitely many $r$. Shrink the neighborhood so that $\sum_{r\in B}|a_r|$ is bounded. Taking a finite subcover of $K\times K$, and the largest displacement and coefficient bound, gives $L_*,D_K$ in the Letter. The argument only requires identification of this one scalar. It makes no injectivity assumption on a map from Hamiltonians to count laws.
+
+Let $z_\theta$ collect the $k_*$ visible intercell covariances $0<\|r\|_\infty<L_*$. A measurable extension of the target to arbitrary input vectors is $G_*(z)=\inf_{\theta\in K}\{A_{xy}(\theta)+D_K\|z-z_\theta\|_\infty\}$. Compactness gives a finite minimum. The extension is $D_K$-Lipschitz by the triangle inequality and agrees with the target on the physical image. Neither the proof nor this formula specifies numerical $L_*$ or $D_K$ for general $g<J$.
+
+\section{Statistical upper and lower bounds}
+For each displacement $r\ne0$ inside the window, let $m_r=(L-|r_x|)(L-|r_y|)$ and average $F_{x,r}=Y_xY_{x+r}/p^2$ over the $Nm_r$ available pairs to get $U_r$. Conditional thinning gives $\E F_{x,r}=1+C(r)\le1$. Since $0\le F_{x,r}\le4/p^2$, $\mathrm{Var}(F_{x,r})\le4/p^2$. In a given frame, $r$-edges form disjoint paths: each vertex has at most one predecessor and one successor and no cycle can have nonzero net displacement. Color the edges alternately. Each color consists of disjoint pairs. The thinned process is determinantal with a positive contraction kernel, hence negatively associated \cite{lyons}. Distinct edges of one color have nonpositive covariance because each product is increasing in the underlying occupations of its own orbitals. Between frames the observations are independent. Applying $\mathrm{Var}(B_1+B_2)\le2(\mathrm{Var}B_1+\mathrm{Var}B_2)$ to the color sums gives
+\begin{equation}
+ \mathrm{Var}(U_r)\le\frac8{p^2 N m_r}.
+\label{variance}
+\end{equation}
+At $L\ge2L_*$ every $m_r$ used by $G_*$ is at least $L^2/4$. The expected maximum error of the vector of $U_r-1$ is bounded by the square root of the sum of coordinate variances. Applying $G_*$ gives error at most $D_K\sqrt{32k_*}/(pL\sqrt N)$. The constant-zero estimator gives the alternate bound $\sup_K|A_{xy}|<\infty$.
+
+For the lower bound use the biased dimer above with $d=(1,1)$ and endpoint bias $u$. Then $H_u=g(I-2P_u)$ belongs to $K$ even when $g=J$, and $A_{xy}=u(1-u)$. Apply the same Hadamard rotation in every cell, so all one-orbital diagonal entries become $1/2$. The cell count and target are invariant. Give the observer an independent Bernoulli-$p$ mask on \emph{every orbital} plus all the occupation bits on selected orbitals. Summing selected occupied bits per cell reproduces the original thinned photos, including the correct conditional loss law.
+
+A kernel entry between different orbitals can be nonzero only within the same cell or in either cell displaced by $\pm d$. Each orbital has at most five potential neighbors. In all $N$ masked frames combined let $S$ be the selected orbitals having at least one selected potential neighbor in their own frame. A union bound gives $\E|S|\le10NL^2p^2$. At fixed mask the remaining selected orbitals are isolated $[1/2]$ blocks, giving independent fair bits, also independent of the data on $S$. All the latter data can be generated from at most $m\le2|S|$ original dimers, by retaining the two dimers touching each involved cell, including their external endpoints, rotating locally and discarding unused orbitals. Each retained dimer is in an orthogonal pair of orbital modes and has exactly one particle. The overlap of two pure many-dimer states is the product of the individual overlaps (equivalently a diagonal Slater overlap determinant).
+
+Compare $u=a_0=1/8$ with $u'=a_0+h$, $0<h\le a_0$. Writing $\theta(u)=\arcsin\sqrt u$ gives $|\theta'|\le1/\sqrt{3a_0}$ on this interval. Conditional on the common mask, data processing and the pure-state trace distance bound the total variation distance by
+\begin{equation}
+ \sqrt{1-\cos^{2m}(\theta(u')-\theta(u))}\le h\sqrt{m/(3a_0)} .
+\end{equation}
+Averaging over masks gives total variation at most $hpL\sqrt{20N/(3a_0)}$ for the original images. Take $h=\min\{a_0,\sqrt{3a_0/80}/(pL\sqrt N)\}$ to bound this by $1/2$. The targets differ by $h(1-2a_0-h)\ge h/2$. On the common mass of the laws the two absolute errors sum to at least this difference, giving worst risk at least $h/8$ at every $L$. Together with the upper bound this proves the minimax rate for all known $0<p\le1$ at sufficiently large $L$.
+
+\section{An explicit confidence radius for a finite experiment}
+A direct estimator is available even before a sufficient identifying size is known. Set $D_B=\{r:1\le r_x\le B,\ 1\le|r_y|\le B\}$ for a fixed integer $1\le B<L$. Form $\widehat T_B=-\sum_{r\in D_B}r_x r_y(U_r-1)$. The negative displacements give the identical contributions in the full sum and coordinate-axis terms vanish. By Eq.~\eqref{variance} and the triangle inequality for centered variables in $L^2$, the standard deviation of $\widehat T_B$ is bounded by
+\begin{equation}
+ \sigma_B=\frac{\sqrt8}{p\sqrt N}\sum_{r\in D_B}\frac{|r_xr_y|}{\sqrt{m_r}} .
+\end{equation}
+For $g<J$ let $\rho=1-(g/J)^2$ and $j(n)=\max\{0,\lceil(n/R-1)/2\rceil\}$. In the occupied projection $P=(I-\mathrm{sgn}H)/2$, expand the sign as
+\begin{equation}
+ \mathrm{sgn}H=\frac{H}{J}\sum_{j\ge0}\frac{\binom{2j}{j}}{4^j}(I-H^2/J^2)^j.
+\end{equation}
+Term $j$ has norm at most $\rho^j$ and range at most $(2j+1)R$. For $\|r\|_\infty=n>0$, the block norm of $P(r)$ is thus at most $e(n)=\min\{1,\rho^{j(n)}/[2(1-\rho)]\}$. Since the blocks are two-dimensional, $|C(r)|\le2e(n)^2$. On the square shell $n$, $\sum |r_xr_y|=4n^3$. The mixed-moment tail is bounded by $b_B=4\sum_{n>B}n^3 e(n)^2$, a convergent, computable sum (geometric tails with polynomial factors). For $g=J$ take $e(n)=1$ for $n\le R$ and zero beyond. Uniform exponential projector decay under spectral separation is classical \cite{benzi}. Chebyshev's inequality yields for any predetermined $B$ and $0<\alpha<1$
+\begin{equation}
+ \Pr_H\big\{|\widehat T_B-A_{xy}|\le b_B+\sigma_B/\sqrt\alpha\big\}\ge1-\alpha .
+\end{equation}
+One may minimize this reported radius before observation over $B$ using only the prescribed constants. It can be conservative, especially at small $g/J$.
+
+\paragraph{A calculable dispersive benchmark.}
+For $d_\sigma=(R,\sigma R)$, $\sigma=\pm1$, take $z=e^{ik\cdot d_\sigma}$ and upper hopping $E z^{-1}(1+a z)^2$. For $0\le a\le (1-\sqrt{g/J})/(1+\sqrt{g/J})$ take $E=J/(1+a)^2$. The phase on the unit circle equals $(z^{-1}+a)/(1+a z^{-1})$, with nonconstant coefficients $(1-a^2)(-a)^{n-1}$ at $z^{-n}$, $n\ge1$. Rational symbols in chiral chains are discussed in Ref.~\cite{jones}. Here $C(\pm n d_\sigma)=-(1-a^2)^2a^{2(n-1)}/4$. Set $y=C(d_-)-C(d_+)=\sigma(1-a^2)^2/4$. Summing the full mixed moment gives
+\begin{equation}
+ A_{xy}=\frac{\sigma R^2(1+a^2)}{4(1-a^2)}
+       =\frac{R^2}{4}\operatorname{sgn}(y)(|y|^{-1/2}-1).
+\end{equation}
+At $L\le R$ the two orientations have equal on-site blocks and no visible intercell blocks. At $L=R+1$ the two required covariances are accessible. This is the exact threshold for this specified family, including its genuinely dispersive members with $a>0$.
+
+\section{Numerical and exact checks}
+The window equality, metric difference, finite identifiability and minimax bounds are analytic statements. The accompanying program \texttt{check\_visibility\_thresholds.py} diagonalizes the two Bloch matrices on a $191^2$ momentum grid, Fourier-transforms the occupied projectors and compares their unrestricted metric moments and restricted count laws. For $R=2,b=1,s=0.4$, the second moment using all discrete Fourier coefficients gives the bulk metric difference $0.09523809524$. Restricting each projector to the $3\times3$ square, evaluating its generating function at three roots of unity per cell and Fourier-inverting gives all 19,683 probabilities and a floating-point total variation residual of $8.1\times10^{-17}$ on our run. The script checks a residual below $10^{-11}$ to allow for platform-dependent rounding. For $s=1/3,p=1$, the distinguishing vacancy probabilities are $0.00084944304$ and $0.00042773385$.
+
+\texttt{check\_motif\_efficiency.py} computes the four-path distribution directly from the Bloch kernel, inclusion-exclusion and independent binomial loss. The full one-frame total variation at $p=1,1/4,1/16$ is approximately $0.0108446$, $0.000118736$, and $7.21063\times10^{-7}$ for $s=1/3$.
+
+\texttt{check\_detection\_rate.py} performs rational arithmetic for $L=2$, $N=1$ on dimers of biases $1/10$ and $4/29$. One path enumerates all 256 masks and uses the rotated kernel's principal minors and inclusion-exclusion. The other path enumerates detection and endpoint choices on the seven dimers touching the window in the original basis. The complete cell-count laws from the two computations agree exactly at $p=1,1/2,1/5,1/10$. At $p=1/5$ the rounded total variations for the original and mask-enhanced measurements are $0.006371$ and $0.010377$, respectively. The script also checks the separate-orbital independence on isolated selected sites. \texttt{check\_rational\_band.py} compares the short-window inverse with numerical two-dimensional Fourier covariances and a separate Bloch-derivative integral for five values of $a$ and both orientations. Floating-point results illustrate the formulas. None of the proofs uses machine-checked formal logic.
+
+\begin{thebibliography}{9}
+\bibitem{tam} P. M. Tam, J. Herzog-Arbeitman, and J. Yu, \href{https://doi.org/10.1103/PhysRevLett.133.246603}{Phys. Rev. Lett. \textbf{133}, 246603 (2024)}, \href{https://arxiv.org/html/2406.17023v4}{arXiv:2406.17023v4}, Eqs. (10)--(11) and Supplemental Eq. (I.5).
+\bibitem{onishi} Y. Onishi and L. Fu, \href{https://doi.org/10.1103/PhysRevResearch.7.023158}{Phys. Rev. Research \textbf{7}, 023158 (2025)}, Eqs. (4)--(6), (13), and \href{https://arxiv.org/html/2406.06783v3}{arXiv:2406.06783v3}, Appendix D, Eq. (63).
+\bibitem{urschel} J. Urschel, V.-E. Brunel, A. Moitra, and P. Rigollet, \href{https://proceedings.mlr.press/v70/urschel17a.html}{Learning Determinantal Point Processes with Moments and Cycles}, Proc. Mach. Learn. Res. \textbf{70}, 3511--3520 (2017), Secs. 2--3, Theorem 1.
+\bibitem{sosh} A. Soshnikov, \href{https://arxiv.org/abs/math/0002099}{Determinantal random point fields}, Theorem 2 and Eq. (1.28) (2000).
+\bibitem{germs} A. Nowel, \href{https://doi.org/10.5802/aif.2107}{Ann. Inst. Fourier \textbf{55}, 549 (2005)}, Sec. 3 on rings of analytic germs.
+\bibitem{krull} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/00IP}{Krull's intersection theorem, Lemma 10.51.4}.
+\bibitem{lyons} R. Lyons, \href{https://rdlyons.pages.iu.edu/pdf/bases.pdf}{Determinantal probability measures}, Theorem 8.1 (2003).
+\bibitem{benzi} M. Benzi, P. Boito, and N. Razouk, \href{https://doi.org/10.1137/100814019}{SIAM Rev. \textbf{55}, 3 (2013)}.
+\bibitem{jones} N. G. Jones and R. Verresen, \href{https://doi.org/10.3842/SIGMA.2023.098}{SIGMA \textbf{19}, 098 (2023)}, Sec. 6.
+\end{thebibliography}
+\end{document}
